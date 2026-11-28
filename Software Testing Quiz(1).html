@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Software Testing Quiz</title>
+<style>
+:root{--bg:#FFFAF5;--card:#fff;--ink:#1F2937;--mute:#6B7280;--tl:#D9480F;--mt:#FDEADD;--dk:#14213D;--am:#FCA311;--ok:#157347;--okb:#E3F4EA;--bad:#B42318;--badb:#FDECEA;--bd:#E6D9CF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1426;--card:#172036;--ink:#E8ECF7;--mute:#A4AEC6;--tl:#FF9B6B;--mt:#2B3350;--dk:#EEF1FA;--am:#FCA311;--ok:#6EE7A0;--okb:#173A28;--bad:#FF9B90;--badb:#431C1A;--bd:#2D3856}}
+:root[data-theme="dark"]{--bg:#0F1426;--card:#172036;--ink:#E8ECF7;--mute:#A4AEC6;--tl:#FF9B6B;--mt:#2B3350;--dk:#EEF1FA;--am:#FCA311;--ok:#6EE7A0;--okb:#173A28;--bad:#FF9B90;--badb:#431C1A;--bd:#2D3856}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,"Segoe UI",system-ui,Arial,sans-serif;font-size:17px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:24px 18px 48px}
+h1,h2{font-family:Cambria,Georgia,"Times New Roman",serif;color:var(--dk);line-height:1.2;margin:0 0 .5em}
+h1{font-size:2.1rem}h2{font-size:1.35rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px;margin-bottom:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.9rem;color:var(--mute);margin-bottom:8px}
+.pill{background:var(--tl);color:var(--bg);font-weight:700;border-radius:99px;padding:2px 12px;font-size:.85rem}
+.bar{height:8px;background:var(--mt);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--tl)}
+.q{font-size:1.2rem;font-weight:600;margin:0 0 6px}
+.hint{color:var(--mute);font-size:.9rem;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.opt:hover{border-color:var(--tl)}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mt);color:var(--dk);display:grid;place-items:center;font-size:.85rem}
+.opt[aria-pressed="true"]{border-color:var(--tl);background:var(--mt)}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.bad{border-color:var(--bad);background:var(--badb)}
+.btn{font:inherit;font-weight:700;background:var(--tl);color:var(--bg);border:0;border-radius:10px;padding:12px 24px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:var(--mt);color:var(--dk)}
+.fb{border-radius:12px;padding:14px 16px;margin:6px 0 16px}
+.fb.ok{background:var(--okb)}.fb.bad{background:var(--badb)}
+.fb strong{display:block;margin-bottom:2px}
+.lv{display:flex;gap:12px;align-items:center;padding:8px 0}
+.lv span:first-child{flex:none;width:34px;height:34px;border-radius:50%;background:var(--am);color:#14213D;font-weight:700;display:grid;place-items:center}
+.big{font-family:Cambria,Georgia,serif;font-size:3.4rem;font-weight:700;color:var(--tl);line-height:1}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.95rem}
+.row .bar{flex:1;margin:0}.row span:first-child{width:110px}
+.miss{border-top:1px solid var(--bd);padding:10px 0;font-size:.95rem}.miss small{color:var(--mute)}
+@media(max-width:480px){h1{font-size:1.7rem}.card{padding:16px}}
+</style></head>
+<body><main id="app"></main>
+<script>
+const LV=["Beginner","Intermediate","Advanced","Expert","Real-world"];
+const Q=[
+{l:1,q:"What is software testing?",o:["Writing the source code of an application","Exercising the software with test cases to check that actual behavior matches expected behavior","Fixing all the bugs found in production","Documenting the requirements of a system"],a:[1],e:"Testing runs the software with test cases and compares actual and expected behavior. It can be manual or automated, at any time in the lifecycle."},
+{l:1,q:"A wrong condition in the code that computes a price is best called...",o:["An error","A fault (defect, bug)","A failure","A test case"],a:[1],e:"The programmer's mistake is the error, its appearance in the code is the fault, and the wrong price seen at run time is the failure."},
+{l:1,q:"Which question does validation answer?",o:["Are we building the product right?","Are we building the right product?","Is the code well documented?","Are the reviews finished?"],a:[1],e:"Verification asks if we build the product right (against the specification). Validation asks if we build the right product (against what users need)."},
+{l:1,q:"Which statement is one of the testing principles in this chapter?",o:["Testing can prove that software has no bugs","The developer is the best person to test their own code","Testing shows the presence of bugs, never their absence","Where a bug was found, no more bugs remain"],a:[2],e:"Even many passing tests cannot prove the absence of defects. Defects also tend to cluster, and testing your own code objectively is very hard."},
+{l:2,q:"Which test level checks that modules work correctly together?",o:["Unit testing","Integration testing","Acceptance testing","Smoke testing"],a:[1],e:"Unit tests check one function or class in isolation, integration tests check modules together, system tests the whole system, acceptance tests the user's needs."},
+{l:2,q:"What is the difference between a stub and a mock?",o:["A stub verifies the interaction, a mock returns canned values","A stub returns canned values, a mock verifies the interaction","They are the same thing","A stub is a real component, a mock is a database"],a:[1],e:"A stub supplies the what (predetermined data); a mock verifies the how (which methods were called, with which arguments, how often)."},
+{l:2,m:1,q:"Select ALL true statements about error, fault and failure.",o:["A requirements error can be magnified in design and again in coding","A fault can stay hidden until the faulty code is executed","A failure is wrong behavior seen when faulty code runs","An error and a failure are exactly the same thing"],a:[0,1,2],e:"Error (human mistake), fault (mistake in an artifact) and failure (wrong behavior at run time) are three different things in a chain."},
+{l:2,q:"A form accepts an age from 18 to 60. Using equivalence partitioning, how many classes are there and what test values would you pick?",o:["2 classes: valid and invalid","3 classes: below 18, 18 to 60, above 60 (e.g. 10, 35, 70)","61 classes, one per age","1 class: all ages"],a:[1],e:"Equivalence partitioning splits the inputs into classes that behave alike and tests one value per class: two invalid classes and one valid class."},
+{l:3,q:"checkType(a, b, c) takes three sides, each in 1..200. How many test cases does boundary value analysis give?",o:["9","12","13","15"],a:[2],e:"BVA gives 4n + 1 cases for n parameters: 4 x 3 + 1 = 13 (min, min+, max-, max for each parameter, plus one all-nominal case)."},
+{l:3,q:"In the V-model, which test level is paired with architecture design?",o:["Unit testing","Integration testing","System testing","Acceptance testing"],a:[1],e:"Requirements analysis pairs with acceptance testing, system design with system testing, architecture design with integration testing, module design with unit testing."},
+{l:3,q:"In top-down integration testing, what replaces the lower modules that are not integrated yet?",o:["Drivers","Stubs","Mocks of the user interface","Nothing: the system is combined at once"],a:[1],e:"Top-down tests the top module first using stubs for lower modules. Bottom-up starts from the lowest modules and uses drivers. Combining everything at once is big bang."},
+{l:3,m:1,q:"Select ALL qualities of a good automated test.",o:["Self-checking: reports errors without human inspection","Independent: does not depend on the order or outcome of other tests","Repeatable: same result on every run","Modifies the production software whenever that makes the test easier to write"],a:[0,1,2],e:"A good test is also fully automated and tests one thing. It should add no new risk, so changing the software just to ease testing is discouraged."},
+{l:4,q:"A decision table has 3 conditions, each Yes or No. How many rules are needed to cover every combination?",o:["3","6","8","9"],a:[2],e:"Every combination of conditions must be covered: 2 x 2 x 2 = 8 rules, and each rule becomes at least one test case."},
+{l:4,q:"A typo in the company name on the home page is best classified as...",o:["High severity, high priority","Low severity, high priority","High severity, low priority","Low severity, low priority"],a:[1],e:"Severity is how serious the impact is, priority is how soon the fix is needed. A cosmetic typo on a very visible name is low severity but high priority."},
+{l:4,q:"A test uses an in-memory list instead of a real SQL database. Which kind of test double is this?",o:["Stub","Mock","Fake","Dummy"],a:[2],e:"A fake is a lightweight working implementation. A stub returns canned values, a mock verifies calls, a spy records calls, and a dummy only fills a parameter."},
+{l:4,m:1,q:"Select ALL true statements about test fixtures.",o:["A fresh fixture, built by each test, avoids dependencies between tests","A shared fixture is faster but risks hidden dependencies between tests","Implicit setup (before/after) suits several tests in a class needing an identical fixture","Teardown is the phase that builds the fixture"],a:[0,1,2],e:"The four phases are setup, exercise, verify and teardown. Teardown leaves the world as you found it, while setup builds the fixture."},
+{l:5,q:"Flash sale: a 50% off jacket promotion is expected to bring 50,000 concurrent shoppers. Which test simulates that expected traffic and monitors server stability?",o:["Load testing","Smoke testing","Usability testing","Installation testing"],a:[0],e:"Load testing simulates the expected number of users. Stress testing goes beyond the limits to see how the system fails."},
+{l:5,q:"You test checkout(), which calls a Tax API, a Payment Gateway and an Email Service. You want a fixed 5.00 tax and a check that chargeCard(55.00) happens exactly once. What do you use?",o:["Real services for all three","A mock for the Tax API and a stub for the Payment Gateway","A stub for the Tax API and a mock for the Payment Gateway","A fake for the Payment Gateway only"],a:[2],e:"Use a stub to control what goes in (the tax) and a mock to verify what comes out (the charge). No real cards are charged and no real emails are sent."},
+{l:5,m:1,q:"Healthcare EHR sync with pharmacy screens: select ALL appropriate tests.",o:["Integration testing of the API connections and screen synchronization","Security testing of role-based access","Compliance check: HIPAA rules met and patient data encrypted in transit","An open beta where any member of the public uses real patient records"],a:[0,1,2],e:"Clinical data calls for integration, security and compliance testing, plus load testing for dropped alerts. Exposing real patient data in an open beta would break the compliance rules."},
+{l:5,q:"In a requirements traceability matrix, requirement R5 has no mark in any test case column. What does it mean?",o:["R5 is fully covered","R5 is an untested requirement and needs a test case","R5 can be removed from the project","All tests are redundant"],a:[1],e:"An empty row means an untested requirement. A column with many marks shows a test that matters, and the matrix also shows the impact of a change."}
+];
+const app=document.getElementById("app");let i=0,pts=0,res=[],sel=[],done=false;
+const max=Q.reduce((s,q)=>s+q.l,0),L="ABCDE";
+function home(){app.innerHTML=`<div class="card"><h1>Software Testing Quiz</h1><p>UML modeling · ${Q.length} questions in 5 phases that get harder as you go. Phase 5 puts everything to work on real-world scenarios. Harder questions are worth more points.</p>${LV.map((n,k)=>`<div class="lv"><span>${k+1}</span><span><b>${n}</b> · 4 questions · ${k+1} pt each</span></div>`).join("")}<p class="hint">Some questions ask you to select all correct answers.</p><button class="btn" data-a="start">Start the quiz</button></div>`}
+function render(){if(i>=Q.length)return results();const q=Q[i];sel=[];done=false;
+app.innerHTML=`<div class="top"><span class="pill">Level ${q.l} · ${LV[q.l-1]}</span><span>Question ${i+1} of ${Q.length} · ${q.l} pt</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="card"><p class="q">${q.q}</p><p class="hint">${q.m?"Select all that apply.":"Select one answer."}</p><div id="opts">${q.o.map((t,k)=>`<button class="opt" aria-pressed="false" data-a="pick" data-k="${k}"><b>${L[k]}</b><span>${t}</span></button>`).join("")}</div><div id="fb"></div><button class="btn" id="go" data-a="check" disabled>Check answer</button></div>`}
+function pick(k){if(done)return;const q=Q[i];sel=q.m?(sel.includes(k)?sel.filter(x=>x!=k):[...sel,k]):[k];
+document.querySelectorAll(".opt").forEach((b,n)=>b.setAttribute("aria-pressed",sel.includes(n)));document.getElementById("go").disabled=!sel.length}
+function check(){done=true;const q=Q[i];const ok=sel.length==q.a.length&&q.a.every(x=>sel.includes(x));res.push(ok);if(ok)pts+=q.l;
+document.querySelectorAll(".opt").forEach((b,n)=>{if(q.a.includes(n))b.classList.add("ok");else if(sel.includes(n))b.classList.add("bad")});
+document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><strong>${ok?"Correct! +"+q.l+" pt":"Not quite."}</strong>${q.e}</div>`;
+const g=document.getElementById("go");g.textContent=i==Q.length-1?"See results":"Next question";g.dataset.a="next";g.disabled=false;g.focus()}
+function results(){const pc=Math.round(pts/max*100);
+const t=pc>=90?"Testing master":pc>=70?"Confident tester":pc>=45?"Getting there":"Time to revisit the basics";
+const rows=LV.map((n,k)=>{const c=Q.filter((q,x)=>q.l==k+1&&res[x]).length;return`<div class="row"><span>${n}</span><div class="bar"><i style="width:${c/4*100}%"></i></div><span>${c}/4</span></div>`}).join("");
+const miss=Q.map((q,x)=>res[x]?"":`<div class="miss"><b>${q.q}</b><br><small>Answer: ${q.a.map(k=>q.o[k]).join(" · ")}</small></div>`).join("");
+app.innerHTML=`<div class="card"><h2>Your result</h2><div class="big">${pts}<small style="font-size:1.3rem;color:var(--mute)"> / ${max} pts</small></div><p><b>${t}</b> (${pc}%)</p>${rows}<p style="margin-top:18px"><button class="btn" data-a="start">Try again</button></p></div>${miss?`<div class="card"><h2>Questions to review</h2>${miss}</div>`:`<div class="card"><h2>Perfect score!</h2><p>No mistakes to review.</p></div>`}`;scrollTo(0,0)}
+app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+if(a=="start"){i=0;pts=0;res=[];render();scrollTo(0,0)}else if(a=="pick")pick(+b.dataset.k);else if(a=="check")check();else if(a=="next"){i++;render();scrollTo(0,0)}});
+home();
+</script></body></html>
